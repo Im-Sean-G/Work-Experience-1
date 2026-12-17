@@ -19,6 +19,14 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("public/fonts/Inter_18pt-Regular.ttf") format("ttf");
+  font-weight: 400, 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -417,7 +425,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -933,10 +941,6 @@ img {
     margin-bottom: 64px;
   }
 
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1097,10 +1101,6 @@ img {
     order: 0;
   }
 
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1112,10 +1112,6 @@ img {
 }
 
 @media (max-width: 620px) {
-  .playbook-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
 
   .card-grid {
     grid-template-columns: 1fr;
@@ -1204,11 +1200,6 @@ img {
   .feature-row {
     gap: 24px;
     margin-bottom: 48px;
-  }
-
-  .playbook-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
 
   .card-grid {
