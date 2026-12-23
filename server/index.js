@@ -13,9 +13,23 @@ app.post('/contact', (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
+  const website = (req.body.website || '').trim();
+  const formLoadTime = Number.parseInt(req.body.form_load_time, 10);
+  const elapsedMilliseconds =
+    Number.isFinite(formLoadTime) ? Date.now() - formLoadTime : Number.POSITIVE_INFINITY;
 
-  if (!name || !email || !message) {
+  if (
+    !Number.isFinite(formLoadTime) ||
+    elapsedMilliseconds < 3000 ) {
+    return res.status(400).json({ ok: true });
+  }
+
+  if (!name || !email || !message) {c
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
+  }
+
+  if (website) {
+    return res.json({ ok: true });
   }
 
   sendToSupport({ name, email, message });

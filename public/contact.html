@@ -46,9 +46,19 @@
           <label for="message">How can we help?</label>
           <textarea id="message" name="message" required></textarea>
 
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status"></p>
+          <input type="hidden" id="form_load_time" name="form_load_time">
         </form>
+
+        <script>
+          document.getElementById('form_load_time').value = Date.now();
+        </script>
 
         <aside class="contact-aside">
           <h3>Email</h3>

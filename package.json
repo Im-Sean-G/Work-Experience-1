@@ -12,5 +12,16 @@
   },
   "dependencies": {
     "express": "^4.22.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Im-Sean-G/Work-Experience-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Im-Sean-G/Work-Experience-1/issues"
+  },
+  "homepage": "https://github.com/Im-Sean-G/Work-Experience-1#readme"
 }
