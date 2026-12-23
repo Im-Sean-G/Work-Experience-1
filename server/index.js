@@ -21,18 +21,15 @@ app.post('/contact', (req, res) => {
   if (
     !Number.isFinite(formLoadTime) ||
     elapsedMilliseconds < 3000 ) {
-    return res.status(400).json({
-      ok: false,
-      error: "Thanks, we'll be in touch within one business day.",
-    });
+    return res.status(400).json({ ok: true });
   }
 
-  if (!name || !email || !message) {
+  if (!name || !email || !message) {c
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
   if (website) {
-  return res.status(400).json({ ok: false, error: "Thanks, we'll be in touch within one business day." });
+    return res.json({ ok: true });
   }
 
   sendToSupport({ name, email, message });
